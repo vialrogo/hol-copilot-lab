@@ -6,8 +6,14 @@ const HomePage = () => {
         <div className="app">
             <Header />
             <main className="main-content">
-                <p><h2>Welcome to the The Daily Harvest!</h2></p>
-                <p>Check out our products page for some great deals.</p>
+                <section className="hero-card">
+                    <div className="hero-icon" aria-label="Fresh produce illustration">🌿</div>
+                    <h2>Welcome to the The Daily Harvest!</h2>
+                    <p>
+                        Check out our products page<br />
+                        for some great deals.
+                    </p>
+                </section>
             </main>
             <Footer />
         </div>

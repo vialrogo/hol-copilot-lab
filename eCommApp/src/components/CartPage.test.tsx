@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import CartPage from './CartPage';
 import { CartContext, CartItem } from '../context/CartContext';
@@ -71,5 +71,47 @@ describe('CartPage', () => {
         expect(screen.getByText('Price: $49.99')).toBeInTheDocument();
         expect(screen.getByText('Quantity: 2')).toBeInTheDocument();
         expect(screen.getByText('Quantity: 1')).toBeInTheDocument();
+    });
+
+    it('displays an empty cart message when the cart is empty', () => {
+        const emptyCartContext = {
+            cartItems: [],
+            addToCart: vi.fn(),
+            clearCart: vi.fn()
+        };
+        renderWithCartContext(emptyCartContext);
+
+        expect(screen.getByText('Your cart is empty.')).toBeInTheDocument();
+    });
+
+    it('allows checkout and shows the processed order state', () => {
+        const clearCart = vi.fn();
+        renderWithCartContext({
+            cartItems: mockCartItems,
+            addToCart: vi.fn(),
+            clearCart
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: /checkout/i }));
+        expect(screen.getByTestId('checkout-modal')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByTestId('confirm-checkout'));
+        expect(clearCart).toHaveBeenCalledTimes(1);
+        expect(screen.getByText('Your order has been processed!')).toBeInTheDocument();
+        expect(screen.getByText('Test Product 1')).toBeInTheDocument();
+    });
+
+    it('closes the checkout modal when the user cancels', () => {
+        renderWithCartContext();
+
+        fireEvent.click(screen.getByRole('button', { name: /checkout/i }));
+        expect(screen.getByTestId('checkout-modal')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByTestId('cancel-checkout'));
+        expect(screen.queryByTestId('checkout-modal')).not.toBeInTheDocument();
+    });
+
+    it('throws if the cart context is missing', () => {
+        expect(() => render(<CartPage />)).toThrow('CartContext must be used within a CartProvider');
     });
 });
