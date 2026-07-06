@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 const Header = () => {
     return (
         <header className="app-header">
-            <h1>The Daily Harvest</h1>
-            <nav>
-                <Link to="/">Home</Link>
-                <Link to="/products">Products</Link>
-                <Link to="/cart">Cart</Link>
-                <Link to="/login">
-                    <button>Admin Login</button>
-                </Link>
+            <div className="header-brand">
+                <h1>The Daily Harvest</h1>
+            </div>
+            <nav className="header-nav">
+                <Link className="nav-tab" to="/">Home</Link>
+                <Link className="nav-tab" to="/products">Products</Link>
+                <Link className="nav-tab" to="/cart">Cart</Link>
+                <Link className="nav-tab nav-tab--admin" to="/login">Admin Login</Link>
             </nav>
         </header>
     );
